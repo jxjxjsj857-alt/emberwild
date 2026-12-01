@@ -1,15 +1,15 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Emberwild, a top-down 2D canvas survival game for the make.fun best-survival-game
+// challenge: gather wood and stone while the sun is up, build campfires and walls before
+// dark, and hold off the wolves that hunt at night. Survive five dawns and you win. The
+// game itself is plain static files under game/ — game/index.html plus its ES modules, no
+// library and no network requests — with 3 or 4 PNG or JPEG screenshots in screenshots/,
+// the first by name the cover. This file hands the entry in: it copies game/ and
+// screenshots/ from beside itself into the output directory and writes dossier.json there,
+// the summary the judge reads, using the vendored make.fun library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// To play it on your own machine, run `node serve.ts` and open http://localhost:8080.
+// Outside the grader's container, set MAKEFUN_OUTPUT_DIR to a scratch folder in place of
+// /output, for example:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -49,6 +49,15 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// Emberwild handed in: a one-line summary of what went into the output directory.
+if (process.exitCode !== 1) {
+  const gameEntries = readdirSync(join(out, 'game'), { recursive: true }).length;
+  const shotNames = existsSync(join(out, 'screenshots'))
+    ? readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.'))
+    : [];
+  console.log(`Emberwild handed in: ${gameEntries} entries under game/, ${shotNames.length} screenshots, dossier.json written to ${out}`);
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
